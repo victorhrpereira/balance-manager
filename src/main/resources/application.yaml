@@ -1,0 +1,25 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+
+spring:
+  application:
+    name: balance-manager
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/balance_manager}
+    username: ${DATABASE_USERNAME:balance_manager}
+    password: ${DATABASE_PASSWORD:balance_manager}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
